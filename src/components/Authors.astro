@@ -1,0 +1,30 @@
+---
+// An author list ("A, B and C") with the site owner's name highlighted when there are co-authors.
+import { SITE } from '../site';
+
+interface Props {
+  authors: string[];
+}
+
+const { authors } = Astro.props;
+const highlight = authors.length > 1;
+const sep = (i: number) => (i === authors.length - 1 ? '' : i === authors.length - 2 ? ' and ' : ', ');
+---
+
+<div class="authors">
+  {
+    authors.map((name, i) => (
+      <>
+        {highlight && name === SITE.name ? <span class="me">{name}</span> : name}
+        {sep(i)}
+      </>
+    ))
+  }
+</div>
+
+<style>
+  /* Semibold in the body colour: stands out without looking like a link. */
+  .me {
+    font-weight: 600;
+  }
+</style>
