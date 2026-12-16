@@ -1,0 +1,242 @@
+---
+import Base from '../layouts/Base.astro';
+import Collapsible from '../components/Collapsible.astro';
+import Authors from '../components/Authors.astro';
+import {
+  conferencePapers,
+  manuscripts,
+  zips,
+  talks,
+  joinAuthors,
+  zipUrl,
+  zipTitle,
+  type Paper,
+} from '../data/research';
+
+const sections = [
+  { id: 'papers', title: 'Conference Publications', count: conferencePapers.length },
+  { id: 'manuscripts', title: 'Manuscripts', count: manuscripts.length },
+  { id: 'zips', title: 'Zcash Improvement Proposals', short: 'ZIPs', count: zips.length },
+  { id: 'talks', title: 'Talks', count: talks.length },
+];
+const heading = Object.fromEntries(sections.map((s) => [s.id, s.title]));
+---
+
+<Base
+  title="Research"
+  description="Papers, manuscripts, Zcash Improvement Proposals and talks by Vivek Arte."
+>
+  <nav class="jump" aria-label="Sections on this page">
+    {
+      sections.map((s) => (
+        <a href={`#${s.id}`}>
+          <span>{s.short ?? s.title}</span>
+          <span class="count" aria-label={`${s.count} items`}>
+            {s.count}
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    (
+      [
+        ['papers', conferencePapers],
+        ['manuscripts', manuscripts],
+      ] as [string, Paper[]][]
+    ).map(([id, papers]) => (
+      <Collapsible title={heading[id]} id={id}>
+        <ul class="items">
+          {papers.map((p) => (
+            <li>
+              <a class="title" href={p.url}>
+                {p.title}
+              </a>
+              <Authors authors={p.authors} />
+              <div class="venue">{p.venue}</div>
+              <div class="links">
+                {p.links.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Collapsible>
+    ))
+  }
+
+  <Collapsible title={heading.zips} id="zips">
+    <p class="intro">
+      Specifications for the Zcash protocol. Numbered ZIPs are published at{' '}
+      <a href="https://zips.z.cash">zips.z.cash</a>.
+    </p>
+    <ul class="items">
+      {
+        zips.map((z) => (
+          <li>
+            <a class="title" href={zipUrl(z)}>
+              {zipTitle(z)}
+            </a>
+            <Authors authors={z.authors} />
+            <div class="venue">
+              <span class:list={['status', z.status.toLowerCase()]}>{z.status}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Collapsible>
+
+  <Collapsible title={heading.talks} id="talks">
+    <ul class="items">
+      {
+        talks.map((t) => (
+          <li>
+            <a class="title" href={t.links[0]?.href}>
+              {t.title}
+            </a>
+            {t.with && <div>with {joinAuthors(t.with)}</div>}
+            <div class="venue">
+              {t.event}, {t.year}
+            </div>
+            <div class="links">
+              {t.links.map((l) => (
+                <a href={l.href}>{l.label}</a>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Collapsible>
+</Base>
+
+<script>
+  // A jump link (or a link to /research.html#talks) re-opens its section if it was closed.
+  const openFor = (hash: string) => {
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+    const details = target?.closest('details');
+    if (details && !details.open) details.open = true;
+  };
+  window.addEventListener('hashchange', () => openFor(location.hash));
+  document.querySelectorAll<HTMLAnchorElement>('.jump a').forEach((a) =>
+    a.addEventListener('click', () => openFor(a.hash)),
+  );
+  openFor(location.hash);
+</script>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  :global(.content) .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px 5px 14px;
+    border: 1px solid #e6e6e6;
+    border-radius: 999px;
+    background: #fafafa;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      transform 0.15s;
+  }
+  :global(.content) .jump a:hover {
+    border-color: var(--link-hover);
+    background: #fff;
+    color: var(--link-hover);
+    transform: translateY(-1px);
+  }
+
+  .count {
+    min-width: 22px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #ececec;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    text-align: center;
+  }
+  .jump a:hover .count {
+    background: #e3e8f2;
+    color: var(--link-hover);
+  }
+
+  .intro {
+    margin: 0 0 1.2em;
+    color: var(--muted);
+    font-size: 17px;
+    text-align: left;
+  }
+
+  .items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .items li {
+    margin: 0 0 1.6em;
+    text-align: left;
+    hyphens: manual;
+  }
+
+  .title {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  /* Venues and events in small caps rather than italics. */
+  .venue {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.04em;
+    color: #4a4a4a;
+  }
+
+  .status {
+    font-variant-caps: normal;
+    letter-spacing: normal;
+    font-size: 14px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #eef3ea;
+    color: #3f5e2b;
+  }
+  .status.withdrawn {
+    background: #f1f1f1;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .links a {
+    padding: 1px 12px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+  }
+  .links a:hover {
+    border-color: var(--link-hover);
+    text-decoration: none;
+  }
+</style>

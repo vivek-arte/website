@@ -1,7 +1,7 @@
 ---
 // One collapsible CV section (open on load) showing its entries as a row of cards.
 import { Image } from 'astro:assets';
-import { Icon } from 'astro-icon/components';
+import Collapsible from './Collapsible.astro';
 import type { CvEntry } from '../data/cv';
 
 interface Props {
@@ -13,11 +13,7 @@ const { title, entries } = Astro.props;
 const id = title.toLowerCase().replace(/\s+/g, '-');
 ---
 
-<details class="cv-section" open>
-  <summary>
-    <h2 id={id}>{title}</h2>
-    <Icon name="akar-icons:chevron-down" class="chevron" aria-hidden="true" />
-  </summary>
+<Collapsible title={title} id={id}>
   <ul class="cards" aria-labelledby={id}>
     {
       entries.map((e) => (
@@ -55,72 +51,16 @@ const id = title.toLowerCase().replace(/\s+/g, '-');
       ))
     }
   </ul>
-</details>
+</Collapsible>
 
 <style>
-  .cv-section {
-    margin: 2.2em 0 0;
-  }
-
-  /* Section header doubles as the open/close toggle. */
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--rule);
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 30px;
-    margin: 0;
-  }
-
-  .chevron {
-    flex: none;
-    width: 26px;
-    height: 26px;
-    padding: 4px;
-    border-radius: 50%;
-    color: var(--muted);
-    transition: transform 0.2s ease, background-color 0.15s ease, color 0.15s ease;
-  }
-  summary:hover .chevron {
-    background: #f0f0f0;
-    color: var(--text);
-  }
-  details:not([open]) .chevron {
-    transform: rotate(-90deg);
-  }
-
-  /* Smooth open/close where the browser supports animating <details>; others just snap. */
-  details::details-content {
-    block-size: 0;
-    overflow-y: clip;
-    transition:
-      block-size 0.25s ease,
-      content-visibility 0.25s allow-discrete;
-  }
-  details[open]::details-content {
-    block-size: auto;
-  }
-
   /* ---------- Cards ---------- */
 
   .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    margin: 1em 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     hyphens: manual;

@@ -1,0 +1,89 @@
+---
+// A page section whose heading doubles as an open/close toggle (open on load).
+// Used by the CV and Research pages.
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  title: string;
+  /** Anchor id for the heading; defaults to the title in kebab-case. */
+  id?: string;
+}
+
+const { title, id = title.toLowerCase().replace(/\s+/g, '-') } = Astro.props;
+---
+
+<details class="collapsible" open>
+  <summary>
+    <h2 id={id}>{title}</h2>
+    <Icon name="akar-icons:chevron-down" class="chevron" aria-hidden="true" />
+  </summary>
+  <div class="body">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .collapsible {
+    margin: 2.2em 0 0;
+  }
+
+  /* The heading row is the toggle. */
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 30px;
+    margin: 0;
+    scroll-margin-top: 16px;
+  }
+
+  .chevron {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+    border-radius: 50%;
+    color: var(--muted);
+    transition:
+      transform 0.2s ease,
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  summary:hover .chevron {
+    background: #f0f0f0;
+    color: var(--text);
+  }
+  details:not([open]) .chevron {
+    transform: rotate(-90deg);
+  }
+
+  .body {
+    padding-top: 1em;
+  }
+
+  /* Smooth open/close where the browser supports animating <details>; others just snap. */
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 0.25s ease,
+      content-visibility 0.25s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+</style>
