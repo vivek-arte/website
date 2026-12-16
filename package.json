@@ -1,0 +1,24 @@
+{
+  "name": "vivekarte-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "\"$npm_node_execpath\" node_modules/astro/bin/astro.mjs dev",
+    "build": "\"$npm_node_execpath\" node_modules/astro/bin/astro.mjs build",
+    "preview": "\"$npm_node_execpath\" node_modules/astro/bin/astro.mjs preview",
+    "astro": "\"$npm_node_execpath\" node_modules/astro/bin/astro.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@iconify-json/akar-icons": "^1.2.7",
+    "@iconify-json/clarity": "^1.2.4",
+    "@iconify-json/file-icons": "^1.2.2",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "astro": "^7.5.1",
+    "astro-icon": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

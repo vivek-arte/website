@@ -1,0 +1,70 @@
+---
+import { NAV } from '../site';
+
+// Treat "/about" and "/about.html" as the same page when highlighting the current tab.
+const normalize = (path: string) => path.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const current = normalize(Astro.url.pathname);
+---
+
+<nav aria-label="Main">
+  <ul>
+    {
+      NAV.map((item) => (
+        <li>
+          <a href={item.link} aria-current={normalize(item.link) === current ? 'page' : undefined}>
+            {item.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  nav {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 10px;
+    list-style: none;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 25px;
+  }
+
+  a {
+    display: inline-block;
+    padding: 6px 20px;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    color: #fff;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  a[aria-current='page'] {
+    border-color: #aaa;
+  }
+
+  @media (max-width: 720px) {
+    ul {
+      font-size: 19px;
+      padding: 10px 6px;
+    }
+    a {
+      padding: 4px 11px;
+    }
+  }
+</style>

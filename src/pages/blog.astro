@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+
+const substack = 'https://whenwillwewake.substack.com';
+---
+
+<Base title="Blog">
+  <p>
+    I semi-regularly write a newsletter on <a href={substack}>Substack</a> in an attempt to provide commentary
+    about topical issues that affect India. Articles largely focus on developments in technology policy and the
+    environment.
+  </p>
+  <p>
+    For the complete and up-to-date list of the articles, please visit the <a href={substack}>Substack page</a> or
+    subscribe below:
+  </p>
+  <iframe src={`${substack}/embed`} title="Subscribe to the newsletter on Substack" loading="lazy"></iframe>
+</Base>
+
+<style>
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: 320px;
+    margin: 1.5em auto 0;
+    border: 1px solid #eee;
+    background: #fff;
+  }
+</style>

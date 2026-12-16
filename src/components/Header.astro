@@ -1,0 +1,72 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { SITE } from '../site';
+import Nav from './Nav.astro';
+import avatar from '../assets/images/profile_picture.jpg';
+import background from '../assets/images/background.jpg';
+
+// The original background is a 2.4 MB JPEG; serve resized WebP versions instead.
+const bgLarge = await getImage({ src: background, width: 2400, format: 'webp', quality: 75 });
+const bgSmall = await getImage({ src: background, width: 1000, format: 'webp', quality: 75 });
+---
+
+<header style={`--bg-large: url(${bgLarge.src}); --bg-small: url(${bgSmall.src});`}>
+  <div class="hero">
+    <Image
+      src={avatar}
+      alt={`Photo of ${SITE.name}`}
+      width={300}
+      height={300}
+      class="avatar"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <h1>{SITE.name}</h1>
+    <p class="position">{SITE.position}</p>
+  </div>
+  <Nav />
+</header>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 40px 16px 24px;
+  }
+
+  .avatar {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    object-fit: cover;
+    border: 2px solid #888;
+    border-radius: 30px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 9vw, 60px);
+    line-height: 1.1;
+    margin: 15px 0 8px;
+    color: #202020;
+  }
+
+  .position {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 5vw, 30px);
+    margin: 0;
+    color: #202020;
+  }
+
+  /* The background image covers the whole header (hero + nav). */
+  header {
+    background: #8fb3d9 var(--bg-large) center / cover no-repeat;
+  }
+  @media (max-width: 900px) {
+    header {
+      background-image: var(--bg-small);
+    }
+  }
+</style>

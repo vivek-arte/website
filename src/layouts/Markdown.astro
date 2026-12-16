@@ -1,0 +1,10 @@
+---
+// Wrapper so Markdown pages can use `layout: ../layouts/Markdown.astro` with a `title` in their frontmatter.
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <slot />
+</Base>

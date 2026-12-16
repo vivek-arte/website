@@ -1,0 +1,96 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import CvSection from '../components/CvSection.astro';
+import { CV_PDF, education, experience } from '../data/cv';
+---
+
+<Base title="CV">
+  <a class="cv-card" href={CV_PDF.href}>
+    <Icon name="file-icons:adobe-acrobat" class="pdf" aria-hidden="true" />
+    <span class="text">
+      <span class="label">Curriculum Vitae</span>
+      <span class="updated">PDF · last updated {CV_PDF.updated}</span>
+    </span>
+    <span class="button">
+      <Icon name="akar-icons:download" aria-hidden="true" />
+      <span class="button-text">Download</span>
+    </span>
+  </a>
+
+  <CvSection title="Relevant Experience" entries={experience} />
+  <CvSection title="Education" entries={education} />
+</Base>
+
+<style>
+  .cv-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    text-align: left;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  :global(.content) .cv-card:link,
+  :global(.content) .cv-card:visited {
+    color: var(--text);
+    text-decoration: none;
+  }
+  :global(.content) .cv-card:hover {
+    border-color: var(--link-hover);
+    box-shadow: 0 2px 10px rgba(0, 36, 107, 0.08);
+    text-decoration: none;
+  }
+
+  .pdf {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    color: #c0392b;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .label {
+    font-weight: bold;
+  }
+
+  .updated {
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #2b2d42;
+    color: #fff;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .cv-card:hover .button {
+    background: var(--link-hover);
+  }
+
+  @media (max-width: 480px) {
+    .cv-card {
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .button {
+      padding: 9px;
+    }
+    .button-text {
+      display: none;
+    }
+  }
+</style>

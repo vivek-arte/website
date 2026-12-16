@@ -1,0 +1,64 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+
+const socials = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/vivek-arte', icon: 'akar-icons:linkedin-fill' },
+  { label: 'Twitter', href: 'https://twitter.com/vairvt', icon: 'akar-icons:twitter-fill' },
+  { label: 'Substack', href: 'https://whenwillwewake.substack.com', icon: 'simple-icons:substack' },
+];
+---
+
+<Base title="Contact">
+  <ul class="channels">
+    <li>
+      <Icon name="clarity:email-solid" aria-hidden="true" />
+      <span>vivek [at] qed-it.com</span>
+    </li>
+    <li>
+      <Icon name="clarity:email-solid" aria-hidden="true" />
+      <span>contact [at] vivekarte.in</span>
+    </li>
+    <li>
+      <Icon name="file-icons:keybase" aria-hidden="true" />
+      <a href="https://keybase.io/vivekarte">Chat on Keybase</a>
+    </li>
+  </ul>
+
+  <ul class="socials">
+    {
+      socials.map((s) => (
+        <li>
+          <a href={s.href} aria-label={s.label} title={s.label}>
+            <Icon name={s.icon} size={30} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .channels li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .channels svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
+  }
+
+  .socials {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .socials a {
+    display: inline-flex;
+  }
+</style>

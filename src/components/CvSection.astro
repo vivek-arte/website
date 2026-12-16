@@ -1,0 +1,293 @@
+---
+// One collapsible CV section (open on load) showing its entries as a row of cards.
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import type { CvEntry } from '../data/cv';
+
+interface Props {
+  title: string;
+  entries: CvEntry[];
+}
+
+const { title, entries } = Astro.props;
+const id = title.toLowerCase().replace(/\s+/g, '-');
+---
+
+<details class="cv-section" open>
+  <summary>
+    <h2 id={id}>{title}</h2>
+    <Icon name="akar-icons:chevron-down" class="chevron" aria-hidden="true" />
+  </summary>
+  <ul class="cards" aria-labelledby={id}>
+    {
+      entries.map((e) => (
+        <li class="card">
+          <a class="logo" href={e.url} aria-hidden="true" tabindex="-1">
+            {e.logo ? (
+              <Image src={e.logo} alt="" width={128} class:list={{ bleed: e.logoBleed }} />
+            ) : (
+              <span class="monogram" style={`--tile: ${e.color}`} data-len={e.monogram.length}>
+                {e.monogram}
+              </span>
+            )}
+          </a>
+          <div class="text">
+            <a class="org" href={e.url}>
+              {e.org}
+            </a>
+            <div class="role">{e.role}</div>
+            {e.detail && <div class="meta">{e.detail}</div>}
+            {e.location && <div class="meta">{e.location}</div>}
+            <div class="foot">
+              <div class="dates">{e.dates}</div>
+              {e.grades && (
+                <ul class="grades">
+                  {e.grades.map((g) => (
+                    <li>
+                      <span class="grade-label">{g.label}</span> {g.value}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<style>
+  .cv-section {
+    margin: 2.2em 0 0;
+  }
+
+  /* Section header doubles as the open/close toggle. */
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 30px;
+    margin: 0;
+  }
+
+  .chevron {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+    border-radius: 50%;
+    color: var(--muted);
+    transition: transform 0.2s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  summary:hover .chevron {
+    background: #f0f0f0;
+    color: var(--text);
+  }
+  details:not([open]) .chevron {
+    transform: rotate(-90deg);
+  }
+
+  /* Smooth open/close where the browser supports animating <details>; others just snap. */
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 0.25s ease,
+      content-visibility 0.25s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+
+  /* ---------- Cards ---------- */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 1em 0 0;
+    padding: 0;
+    list-style: none;
+    hyphens: manual;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 22px 12px 18px;
+    border: 1px solid #e6e6e6;
+    border-radius: 16px;
+    background: #fff;
+    text-align: center;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    transform: translateY(-2px);
+  }
+
+  .logo {
+    display: block;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e3e3e3;
+    background: #fff;
+  }
+  .logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 7px;
+  }
+  .logo img.bleed {
+    object-fit: cover;
+    padding: 0;
+  }
+
+  .monogram {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--tile);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 28px;
+  }
+  .monogram[data-len='3'] {
+    font-size: 20px;
+  }
+  .monogram[data-len='4'] {
+    font-size: 17px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+  }
+
+  .org {
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  :global(.content) .org:link,
+  :global(.content) .org:visited {
+    color: var(--text);
+  }
+  :global(.content) .org:hover {
+    color: var(--link-hover);
+  }
+
+  .role {
+    margin-top: 4px;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .meta {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  /* Dates and grades sit at the bottom so they line up across a row of cards. */
+  .foot {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .dates {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .grades {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .grades li {
+    margin: 0;
+    padding: 1px 8px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .grade-label {
+    color: var(--muted);
+  }
+
+  /* Phones: one card per row, logo beside the text, left-aligned. */
+  @media (max-width: 680px) {
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px;
+      text-align: left;
+    }
+    .card:hover {
+      transform: none;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      margin: 0;
+      border-radius: 12px;
+    }
+    .logo img {
+      padding: 5px;
+    }
+    .monogram {
+      font-size: 22px;
+    }
+    .monogram[data-len='3'] {
+      font-size: 15px;
+    }
+    .monogram[data-len='4'] {
+      font-size: 13px;
+    }
+    .foot {
+      padding-top: 6px;
+    }
+    .grades {
+      justify-content: flex-start;
+    }
+  }
+</style>

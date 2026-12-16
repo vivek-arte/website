@@ -1,0 +1,56 @@
+==================================================================
+https://keybase.io/vivekarte
+--------------------------------------------------------------------
+
+I hereby claim:
+
+  * I am an admin of http://vivekarte.in
+  * I am vivekarte (https://keybase.io/vivekarte) on keybase.
+  * I have a public key ASA7-QOo9uIxAvH6XQ-sGO15tyUknPy7ICFBsnFZ9Pw_Zgo
+
+To do so, I am signing this object:
+
+{
+  "body": {
+    "key": {
+      "eldest_kid": "0120e896c26301acc56601a53e31f959e2a7f68ad0cb023c156002185012e818bd3c0a",
+      "host": "keybase.io",
+      "kid": "01203bf903a8f6e23102f1fa5d0fac18ed79b725249cfcbb202141b27159f4fc3f660a",
+      "uid": "e2a10c58d5323bd81db02b1025db3919",
+      "username": "vivekarte"
+    },
+    "merkle_root": {
+      "ctime": 1645443860,
+      "hash": "e74d6cc63864140bb423ca0c9ea38904e019b7c17ad26bfed084d18b1574ec5995d62a0ae0636936c47619a54a6644e3ce8478d8aeb2d9f6ca9bb41af3921238",
+      "hash_meta": "d49b7759c81bbee6e32e655a28a5171d4f8ffb3467d4b5c7ac93e9c6fc622e2e",
+      "seqno": 21920409
+    },
+    "service": {
+      "entropy": "5YCL9VE2I48QN7bj06uCRzhk",
+      "hostname": "vivekarte.in",
+      "protocol": "http:"
+    },
+    "type": "web_service_binding",
+    "version": 2
+  },
+  "client": {
+    "name": "keybase.io go client",
+    "version": "5.9.2"
+  },
+  "ctime": 1645443876,
+  "expire_in": 504576000,
+  "prev": "593eef8ca3f70bd3aa6c964aeb1ce14eff605ad4463642ff0a12ddcff1f1a4b7",
+  "seqno": 29,
+  "tag": "signature"
+}
+
+which yields the signature:
+
+hKRib2R5hqhkZXRhY2hlZMOpaGFzaF90eXBlCqNrZXnEIwEgO/kDqPbiMQLx+l0PrBjtebclJJz8uyAhQbJxWfT8P2YKp3BheWxvYWTESpcCHcQgWT7vjKP3C9OqbJZK6xzhTv9gWtRGNkL/ChLdz/HxpLfEIJmLpJlvPHfZNgWHQ2ETxgar4JsVGhoO1sSQMPhzxArLAgHCo3NpZ8RAtJXDHb0WpQodhPL4xm7ebsUoWcu1Kz69R1Cp9W8doEdxU0wSTRmCbfaV4ldXQ3fenBjn8t+tVMo0gW7kXOt5CqhzaWdfdHlwZSCkaGFzaIKkdHlwZQildmFsdWXEIJZfXXKwtXfs5TuUKQj3jeOlo+5zXFmwomw+L8nGi9Ioo3RhZ80CAqd2ZXJzaW9uAQ==
+
+And finally, I am proving ownership of this host by posting or
+appending to this document.
+
+View my publicly-auditable identity here: https://keybase.io/vivekarte
+
+==================================================================

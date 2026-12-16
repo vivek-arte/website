@@ -1,0 +1,35 @@
+---
+import { SITE } from '../site';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <img src="/favicon.png" alt="" width="15" height="15" />
+  &copy; {year} {SITE.name}. Built with <a href="https://astro.build/">Astro</a>.
+</footer>
+
+<style>
+  footer {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 20px;
+    border-top: 1px solid var(--rule);
+    font-size: 16px;
+    color: var(--faint);
+  }
+
+  img {
+    vertical-align: -2px;
+    margin-right: 5px;
+  }
+
+  a {
+    color: var(--faint);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+  }
+</style>

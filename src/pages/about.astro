@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import tableTennis from '../assets/images/tt.jpg';
+import travel from '../assets/images/travel.jpg';
+---
+
+<Base title="About">
+  <p>
+    I was born and brought up in Mumbai, India and completed my schooling from St. Stanislaus High School. People
+    from all over the country have settled here in Mumbai, making this ‘city of dreams’ truly a melting pot of
+    different cultures. Residing in this metropolitan city has exposed me to diverse ideas from all over this vast
+    country, and has helped shape my understanding of life and how things work.
+  </p>
+
+  <p>
+    <strong>Astronomy</strong> is a subject that caught my eye (quite literally!) right from my first brush with it back
+    in 2010. I find star-gazing mesmerizing, and I’m always game to go on trips away from the city and the associated
+    light pollution to get a good look at the night sky. I am a voracious reader when it comes to astronomy, and I am
+    particularly interested in the theories on the evolution and life cycle of stars. I have also given lectures on the
+    topics of Stellar Evolution and The Sun during my association with Krittika - The Astronomy Club of IIT Bombay. To
+    quote Bill Watterson, the creator of Calvin and Hobbes,
+  </p>
+  <blockquote>
+    <p>If people sat outside and looked at the stars each night, I’ll bet they’d live a lot differently.</p>
+  </blockquote>
+
+  <p>
+    I have taken part in a number of <strong>quizzes</strong> throughout my stay at IIT Bombay. Most quizzes don’t
+    necessarily need you to know the exact answer, but require you to think laterally to connect the clues provided in
+    the question to get to the right answer. It is this quick thinking and piecing together that makes quizzing such an
+    exciting endeavour for me. I also like playing <strong>word games</strong>, and I rarely pass up an opportunity to
+    make a <strong>pun</strong>, no matter the topic.
+  </p>
+
+  <div class="clearfix">
+    <Image src={tableTennis} alt="Playing table tennis" width={704} class="float-left" />
+    <p>I play <strong>Table Tennis</strong>. I also play the <strong>guitar</strong> on occasion.</p>
+
+    <p>
+      I enjoy <strong>reading</strong> works of non-fiction, and am particularly interested in history and languages.
+      Both history and language are great indicators of how different countries and their cultures have developed, and
+      I find learning about this fascinating.
+    </p>
+  </div>
+
+  <div class="clearfix">
+    <Image src={travel} alt="Me at Dubrovnik" width={836} class="float-right" />
+    <p>
+      Traveling is also another, more hands-on way to learn about countries and their cultures, which is why I count
+      traveling among my favourite ways to spend a vacation. I have completed a basic course in the <strong
+        >French</strong
+      > language, and am currently learning <strong>Spanish</strong>.
+    </p>
+  </div>
+
+  <p class="motto">Travel often; getting lost will help you find yourself.</p>
+</Base>
+
+<style>
+  .clearfix {
+    margin: 1.5em 0;
+  }
+  .clearfix::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+
+  .float-left,
+  .float-right {
+    border-radius: 6px;
+  }
+  .float-left {
+    float: left;
+    max-width: 352px;
+    margin: 6px 20px 10px 0;
+  }
+  .float-right {
+    float: right;
+    max-width: 418px;
+    margin: 6px 0 10px 20px;
+  }
+
+  .motto {
+    text-align: center;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 2em;
+  }
+
+  /* On phones, stack the photos full-width instead of floating them. */
+  @media (max-width: 600px) {
+    .float-left,
+    .float-right {
+      float: none;
+      display: block;
+      max-width: 100%;
+      margin: 0 0 1em;
+    }
+  }
+</style>

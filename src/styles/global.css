@@ -1,0 +1,146 @@
+/* Global styles. Header, navigation and footer keep their own scoped styles in src/components. */
+
+@font-face {
+  font-family: 'Luciano';
+  src: url('/fonts/LucianoDisplay-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Luciano';
+  src: url('/fonts/LucianoDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Luciano';
+  src: url('/fonts/LucianoDisplay-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Luciano', 'Trebuchet MS', sans-serif;
+  --font-body: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Palatino', serif;
+
+  --text: #202020;
+  --muted: #6b6b6b;
+  --faint: #aaaaaa;
+  --link: #707070;
+  --link-visited: #585858;
+  --link-hover: #00246b;
+  --rule: #dddddd;
+
+  --measure: 800px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  interpolate-size: allow-keywords; /* lets height animate to 'auto' (CV sections) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font-family: var(--font-body);
+  line-height: 1.45;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link-hover);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 8px 16px;
+  background: #fff;
+  color: var(--text);
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* ---------- Page content ---------- */
+
+.content {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 28px 20px 20px;
+  font-size: 20px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.content p {
+  margin: 0 0 1.1em;
+}
+
+.content a:link {
+  color: var(--link);
+  text-decoration: none;
+}
+.content a:visited {
+  color: var(--link-visited);
+  text-decoration: none;
+}
+.content a:hover,
+.content a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+.content a:active {
+  color: #0000ff;
+}
+
+.content ul,
+.content li {
+  list-style: none;
+  padding-left: 0;
+}
+
+.content blockquote {
+  margin: 1em 2em;
+  font-style: italic;
+}
+
+.content hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 1.5em 0;
+}
+
+/* Narrow screens: justified text leaves big gaps, so left-align instead. */
+@media (max-width: 600px) {
+  .content {
+    font-size: 18px;
+    text-align: left;
+    hyphens: manual;
+  }
+  .content blockquote {
+    margin: 1em 1em;
+  }
+}

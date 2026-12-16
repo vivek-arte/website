@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data/publications';
+
+const joinAuthors = (authors: string[]) => authors.join(' and ');
+---
+
+<Base title="Publications">
+  <ul class="pubs">
+    {
+      publications.map((pub) => (
+        <li>
+          <a class="title" href={pub.url}>
+            {pub.title}
+          </a>
+          <div>{joinAuthors(pub.authors)}</div>
+          <div class="venue">{pub.venue}</div>
+          <div class="links">
+            {pub.links.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .pubs li {
+    margin: 0 0 2em;
+    text-align: left;
+  }
+
+  .title {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .venue {
+    font-style: italic;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .links a {
+    padding: 1px 12px;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+  }
+  .links a:hover {
+    border-color: var(--link-hover);
+    text-decoration: none;
+  }
+</style>
