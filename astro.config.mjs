@@ -8,7 +8,10 @@ export default defineConfig({
   site: 'https://vivekarte.in',
   // Emit /publications.html etc. so every URL from the old Jekyll site keeps working.
   build: { format: 'file' },
-  // The Research page used to be Publications; keep old links and bookmarks working.
-  redirects: { '/publications': '/research.html' },
+  // Pages that moved; keep old links and bookmarks working.
+  redirects: {
+    '/publications': '/research.html', // now the Research page
+    '/teaching': '/CV.html#teaching', // now a section of the CV page
+  },
   integrations: [sitemap(), icon()],
 });

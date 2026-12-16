@@ -11,7 +11,6 @@ export const SITE = {
 export const NAV = [
   { name: 'Home', link: '/' },
   { name: 'Research', link: '/research.html' },
-  { name: 'Teaching', link: '/teaching.html' },
   { name: 'Blog', link: '/blog.html' },
   { name: 'CV', link: '/CV.html' },
   { name: 'About', link: '/about.html' },

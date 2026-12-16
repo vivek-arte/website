@@ -1,5 +1,6 @@
 ---
 // One collapsible CV section (open on load) showing its entries as a row of cards.
+// Entries marked `compact` are listed as slim lines under the cards instead.
 import { Image } from 'astro:assets';
 import Collapsible from './Collapsible.astro';
 import type { CvEntry } from '../data/cv';
@@ -11,12 +12,14 @@ interface Props {
 
 const { title, entries } = Astro.props;
 const id = title.toLowerCase().replace(/\s+/g, '-');
+const cards = entries.filter((e) => !e.compact);
+const compact = entries.filter((e) => e.compact);
 ---
 
 <Collapsible title={title} id={id}>
-  <ul class="cards" aria-labelledby={id}>
+  <ul class="cards" aria-labelledby={id} style={`--cols: ${Math.min(cards.length, 3)}`}>
     {
-      entries.map((e) => (
+      cards.map((e) => (
         <li class="card">
           <a class="logo" href={e.url} aria-hidden="true" tabindex="-1">
             {e.logo ? (
@@ -32,25 +35,70 @@ const id = title.toLowerCase().replace(/\s+/g, '-');
               {e.org}
             </a>
             <div class="role">{e.role}</div>
-            {e.detail && <div class="meta">{e.detail}</div>}
-            {e.location && <div class="meta">{e.location}</div>}
-            <div class="foot">
-              <div class="dates">{e.dates}</div>
-              {e.grades && (
-                <ul class="grades">
-                  {e.grades.map((g) => (
-                    <li>
-                      <span class="grade-label">{g.label}</span> {g.value}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            {[e.detail ?? []].flat().map((line) => <div class="meta">{line}</div>)}
+            {e.courses && (
+              <ul class="courses">
+                {e.courses.map((c) => (
+                  <li>
+                    <span class="code">{c.code}</span>
+                    <span class="course-title">{c.title}</span>
+                    <span class="terms">{c.terms}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(e.dates || e.grades) && (
+              <div class="foot">
+                {e.dates && <div class="dates">{e.dates}</div>}
+                {e.grades && (
+                  <ul class="grades">
+                    {e.grades.map((g) => (
+                      <li>
+                        <span class="grade-label">{g.label}</span> {g.value}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
           </div>
         </li>
       ))
     }
   </ul>
+  {
+    compact.length > 0 && (
+      <ul class="compact">
+        {compact.map((e) => (
+          <li>
+            <a class="logo small" href={e.url} aria-hidden="true" tabindex="-1">
+              {e.logo ? (
+                <Image src={e.logo} alt="" width={72} class:list={{ bleed: e.logoBleed }} />
+              ) : (
+                <span class="monogram" style={`--tile: ${e.color}`} data-len={e.monogram.length}>
+                  {e.monogram}
+                </span>
+              )}
+            </a>
+            <div>
+              <div>
+                <span class="compact-role">{e.role}</span>
+                {' · '}
+                <a class="org" href={e.url}>
+                  {e.org}
+                </a>
+              </div>
+              <div class="meta">
+                {[e.dates, ...(e.grades ?? []).map((g) => `${g.label} ${g.value}`)]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 </Collapsible>
 
 <style>
@@ -58,7 +106,7 @@ const id = title.toLowerCase().replace(/\s+/g, '-');
 
   .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
     gap: 16px;
     margin: 0;
     padding: 0;
@@ -144,9 +192,14 @@ const id = title.toLowerCase().replace(/\s+/g, '-');
     color: var(--link-hover);
   }
 
+  /* Designations and degrees in Palatino's true small caps (as the venues on Research). */
+  .role,
+  .compact-role {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.04em;
+  }
   .role {
     margin-top: 4px;
-    font-style: italic;
     font-size: 17px;
     line-height: 1.35;
   }
@@ -187,6 +240,73 @@ const id = title.toLowerCase().replace(/\s+/g, '-');
   }
   .grade-label {
     color: var(--muted);
+  }
+
+  /* ---------- Course list (Teaching) ---------- */
+
+  .courses {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .courses li {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .courses li:last-child {
+    margin-bottom: 0;
+  }
+  .code {
+    display: block;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .course-title {
+    display: block;
+  }
+  .terms {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ---------- Compact lines (minor items under the cards) ---------- */
+
+  .compact {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .compact li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px dashed #dcdcdc;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.35;
+    text-align: left;
+    hyphens: manual;
+  }
+  .logo.small {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 9px;
+  }
+  .logo.small img {
+    padding: 3px;
+  }
+  .compact .org {
+    font-size: inherit;
+  }
+  .compact .meta {
+    margin-top: 2px;
+    font-size: 14px;
   }
 
   /* Phones: one card per row, logo beside the text, left-aligned. */

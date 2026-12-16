@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
 import CvSection from '../components/CvSection.astro';
-import { CV_PDF, education, experience } from '../data/cv';
+import { CV_PDF, education, experience, teaching } from '../data/cv';
 ---
 
 <Base title="CV">
@@ -12,14 +12,11 @@ import { CV_PDF, education, experience } from '../data/cv';
       <span class="label">Curriculum Vitae</span>
       <span class="updated">PDF · last updated {CV_PDF.updated}</span>
     </span>
-    <span class="button">
-      <Icon name="akar-icons:download" aria-hidden="true" />
-      <span class="button-text">Download</span>
-    </span>
   </a>
 
   <CvSection title="Relevant Experience" entries={experience} />
   <CvSection title="Education" entries={education} />
+  <CvSection title="Teaching" entries={teaching} />
 </Base>
 
 <style>
@@ -66,31 +63,10 @@ import { CV_PDF, education, experience } from '../data/cv';
     color: var(--muted);
   }
 
-  .button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: #2b2d42;
-    color: #fff;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  .cv-card:hover .button {
-    background: var(--link-hover);
-  }
-
   @media (max-width: 480px) {
     .cv-card {
       gap: 12px;
       padding: 14px 16px;
-    }
-    .button {
-      padding: 9px;
-    }
-    .button-text {
-      display: none;
     }
   }
 </style>

@@ -18,7 +18,6 @@ npm run preview    # serve the built dist/ locally
 | Name, tagline, nav menu | `src/site.ts` |
 | Home page text | `src/pages/index.md` |
 | Research page (papers, manuscripts, ZIPs, talks) | `src/data/research.ts` (add new entries at the top of the right list) |
-| Teaching list | `src/data/teaching.ts` |
 | About, Blog, Contact pages | `src/pages/*.astro` |
 | CV page (cards) | `src/data/cv.ts`; replace `public/assets/CV_VivekArte.pdf` to update the PDF, and add logos to `src/assets/logos/` |
 | Header photo and background | `src/assets/images/` (resized and converted to WebP at build time) |
@@ -26,7 +25,7 @@ npm run preview    # serve the built dist/ locally
 | Global styles and fonts | `src/styles/global.css`, `public/fonts/` |
 | Keybase domain proof | `public/.well-known/keybase.txt` (keep it; Keybase checks it) |
 
-Pages build to the same URLs as the old site (`/teaching.html`, `/about.html`, …; the old `/publications.html` redirects to `/research.html`), and the PDFs keep their
+Pages build to the same URLs as the old site (`/about.html`, `/contact.html`, …). Two pages have moved: `/publications.html` redirects to `/research.html`, and `/teaching.html` to the Teaching section of `/CV.html`. The PDFs keep their
 `/assets/...` paths, so existing links keep working.
 
 The npm scripts start Astro with the same Node that runs npm (`$npm_node_execpath`), rather than whichever `node`
